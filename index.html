@@ -429,6 +429,69 @@
     .sdeco .moon{width:40px; height:40px; right:auto; left:58%; top:-14px;}
   }
 
+  /* ---------- クリスマス ---------- */
+  html[data-season="christmas"]{
+    --bg:#F5F1EA; --surface:#FFFEFB; --ink:#1F2B25; --sub:#5F6B64; --mute:#9CA49E; --line:#E6DFD3; --line2:#F1ECE3;
+    --base:#2F6B4F; --base-soft:#E0EEE5;
+    --prep:#C23A33; --prep-soft:#F9E2DE;
+    --blue:#2C5A7A; --blue-soft:#E2ECF3;
+    --plum:#9A6B1E; --plum-soft:#F6EBD6;
+    --shadow:0 1px 2px rgba(31,43,37,.05), 0 6px 18px rgba(47,107,79,.08);
+  }
+  [data-season="christmas"] .top{
+    background:linear-gradient(120deg,#0F3528 0%,#174A39 55%,#1D5944 100%);
+    backdrop-filter:none; -webkit-backdrop-filter:none; overflow:hidden; border-bottom:none;
+  }
+  [data-season="christmas"] .topin{position:relative; z-index:1; padding-bottom:18px;}
+  [data-season="christmas"] .brand h1{color:#FFF8EC;}
+  [data-season="christmas"] #connState{color:rgba(255,248,236,.68);}
+  [data-season="christmas"] .opchip{background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.24); color:#FFF8EC; box-shadow:none;}
+  [data-season="christmas"] .opchip .avatar{background:#C23A33;}
+  [data-season="christmas"] .opchip.empty{color:#F4CF7E; border-color:#F4CF7E;}
+  [data-season="christmas"] .opchip.empty .avatar{background:rgba(244,207,126,.2); color:#F4CF7E;}
+  [data-season="christmas"] .sbadge{
+    display:inline-flex; align-items:center; gap:4px; margin-left:8px; vertical-align:2px;
+    font-size:10px; font-weight:700; letter-spacing:.06em; color:#F4CF7E;
+    border:1px solid rgba(244,207,126,.45); border-radius:999px; padding:1px 8px 1px 4px;
+  }
+  /* 雪 */
+  .sdeco .snow{position:absolute; top:-8px; border-radius:99px; background:#fff; animation:snowfall linear infinite;}
+  @keyframes snowfall{to{transform:translate(10px, 96px);}}
+  /* ヘッダー下のイルミネーション */
+  .lights{position:absolute; left:0; right:0; bottom:0; height:16px;}
+  .lights svg{position:absolute; inset:0; width:100%; height:100%;}
+  .lights i{
+    position:absolute; top:7px; width:6px; height:8px; margin-left:-3px; border-radius:50% 50% 45% 45%;
+    background:currentColor; box-shadow:0 0 6px currentColor; animation:twinkle 2.4s ease-in-out infinite;
+  }
+  .lights i::before{content:""; position:absolute; left:1px; right:1px; top:-2px; height:3px; border-radius:1px; background:#0A2A1F;}
+  @keyframes twinkle{50%{opacity:.4; box-shadow:none;}}
+  /* 背景の大きな雪の結晶 */
+  .flake{position:fixed; pointer-events:none; z-index:0; color:var(--base); opacity:.09;}
+  .flake.f1{right:-28px; top:84px; width:170px; height:170px;}
+  .flake.f2{left:-34px; bottom:96px; width:120px; height:120px; opacity:.07;}
+  /* マトリちゃんのサンタ帽 */
+  .mav{position:relative; display:block; flex-shrink:0;}
+  .mav img{display:block;}
+  .mhat{position:absolute; pointer-events:none; overflow:visible;}
+  [data-season="christmas"] .matori{padding-top:6px;}
+  [data-season="christmas"] .wrap{position:relative; z-index:1;}
+  [data-season="christmas"] .day{background:var(--bg); top:64px;}
+  [data-season="christmas"] .stock{border-top:3px solid var(--prep);}
+  [data-season="christmas"] .stock.vial{border-top-color:var(--base);}
+  [data-season="christmas"] .chip.on{background:#174A39; border-color:#174A39;}
+  [data-season="christmas"] #toast{background:#174A39;}
+  [data-season="christmas"] #toast.err{background:var(--danger);}
+  [data-season="christmas"] .matori .mbubble{border-color:#EDC3BC; background:#FFF8F5;}
+  [data-season="christmas"] .matori .mbubble::before{border-color:#EDC3BC; background:#FFF8F5;}
+  [data-season="christmas"] .btn.b-adjust{background:#174A39;}
+  [data-season="christmas"] .bnav button.on{color:#174A39; background:#E0EEE5;}
+  @media (prefers-reduced-motion: reduce){ .sdeco .snow{display:none;} .lights i{animation:none;} }
+  @media (max-width:600px){
+    [data-season="christmas"] .sbadge{padding:1px 4px; margin-left:6px;}
+    [data-season="christmas"] .sbadge .lbl{display:none;}
+  }
+
   /* setup screen */
   .setup{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px; margin-top:24px; line-height:1.9; font-size:13px;}
   .setup h2{font-size:15px; margin-bottom:6px;}
@@ -477,10 +540,12 @@ const LOW_PREP = 10, FULL_PREP = 35;
 
 // ★ 季節テーマ：期間中（日本時間・毎年）だけデザインが自動で切り替わります
 //   from / to は "月-日"。テーマを止めたいときは、その行を消すか先頭に // をつけてください。
-//   動作確認：URLの末尾に ?season=halloween（強制ON） / ?season=off（強制OFF）
+//   動作確認：URLの末尾に ?season=halloween / ?season=christmas（強制ON） / ?season=off（強制OFF）
 const SEASONS = [
   { id:"halloween", from:"10-01", to:"10-31", label:"HALLOWEEN",
     matori:["トリック・オア・トリート！", "おかしくれなきゃ、在庫かぞえちゃうぞ〜", "かぼちゃ、いっぱい小分けしたいね〜", "コウモリさん、どこからきたの？"] },
+  { id:"christmas", from:"12-01", to:"12-25", label:"CHRISTMAS", hat:true,
+    matori:["メリークリスマス〜！", "サンタさん、瓶もってきてくれないかな〜", "ラズベリー、クリスマスカラーでしょ？", "雪ふるかな〜？ちょっとさむいね", "年末の棚卸し、いっしょにがんばろ〜"] },
 ];
 
 // ★ Googleスプレッドシート連動：Apps Script の「ウェブアプリURL」を貼り付け（空なら連動しない）
@@ -612,6 +677,59 @@ function applySeason(){
       + '<path d="M78 7Q86 10 92 4M64 14Q76 20 86 12M52 24Q68 34 80 24M42 34Q58 50 72 40"/></svg>';
     document.body.prepend(web.firstChild);
   }
+  if(SEASON.id === "christmas"){
+    $("sbadge").innerHTML = TREE + '<span class="lbl">' + SEASON.label + '</span>';
+    let snow = "";
+    for(let i = 0; i < 18; i++){
+      const s = (2 + Math.random() * 3).toFixed(1);
+      snow += '<i class="snow" style="left:' + (Math.random() * 100).toFixed(1) + '%;width:' + s + 'px;height:' + s + 'px;opacity:' + (0.35 + Math.random() * 0.5).toFixed(2)
+        + ';animation-duration:' + (5 + Math.random() * 6).toFixed(1) + 's;animation-delay:-' + (Math.random() * 10).toFixed(1) + 's"></i>';
+    }
+    const deco = document.createElement("div");
+    deco.className = "sdeco";
+    deco.innerHTML = snow + lightsHTML();
+    $("top").prepend(deco);
+    document.body.insertAdjacentHTML("afterbegin", FLAKE("f1") + FLAKE("f2"));
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.content = "#123D2F";
+  }
+}
+const TREE = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">'
+  + '<path d="M12 8l-5.5 6.5h3.2L5 20h14l-4.7-5.5h3.2z" fill="#6FCB93"/><rect x="10.8" y="20" width="2.4" height="3" rx=".5" fill="#B07A45"/>'
+  + '<path d="M12 1.5l1.4 2.9 3.1.4-2.3 2.2.6 3.1L12 8.6l-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z" fill="#F4CF7E"/></svg>';
+const FLAKE = (cls) => '<svg class="flake ' + cls + '" viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">'
+  + [0, 60, 120, 180, 240, 300].map(r => '<path transform="rotate(' + r + ')" d="M0 0V-44M0-29l-9-9M0-29l9-9M0-15l-7-7M0-15l7-7"/>').join("") + '</svg>';
+// ヘッダー下にたるんだ電飾のコードと電球を並べる
+function lightsHTML(){
+  const n = Math.max(10, Math.min(40, Math.round(window.innerWidth / 34)));
+  const colors = ["#FF5A5F", "#FFD166", "#5FD38D", "#6BB8FF"];
+  let wire = "M0 2", bulbs = "";
+  for(let i = 0; i < n; i++){
+    wire += " Q" + (i * 40 + 20) + " 12 " + (i + 1) * 40 + " 2";
+    bulbs += '<i style="left:' + ((i + 0.5) / n * 100).toFixed(2) + '%;color:' + colors[i % colors.length] + ';animation-delay:-' + ((i * 0.9) % 2.4).toFixed(1) + 's"></i>';
+  }
+  return '<div class="lights"><svg viewBox="0 0 ' + n * 40 + ' 16" preserveAspectRatio="none" aria-hidden="true">'
+    + '<path d="' + wire + '" fill="none" stroke="#0A2A1F" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>' + bulbs + '</div>';
+}
+// サンタ帽：画像（256px）での頭のてっぺんの位置 x, y。null の画像には帽子をかぶせない
+const SANTA_HAT = {
+  "matori_asa.png":     { x:130, y:12 },
+  "matori_hiru.png":    { x:128, y:33 },
+  "matori_yugata.png":  null,   // ナイトキャップをかぶっているので帽子なし
+  "matori_yoru.png":    { x:124, y:19 },
+  "matori_bikkuri.png": { x:124, y:17 },
+};
+function santaHat(img){
+  const p = SEASON && SEASON.hat ? SANTA_HAT[img] : null;
+  if(!p) return "";
+  const W = 0.56, H = W * 0.72;   // 帽子の幅・高さ（画像の幅に対する割合）
+  const left = (p.x / 256 - W / 2) * 100, top = ((p.y + 30) / 256 - H * 0.8) * 100;
+  const o = 'stroke="#5A2A2C" stroke-width="2.5" stroke-linejoin="round"';
+  return '<svg class="mhat" style="left:' + left.toFixed(1) + '%;top:' + top.toFixed(1) + '%;width:' + W * 100 + '%" viewBox="0 0 100 72" aria-hidden="true">'
+    + '<path d="M16 56C20 30 42 9 66 9c14 0 24 8 26 22-7-6-15-6-20 0 5 9 10 17 13 25z" fill="#D7373B" ' + o + '/>'
+    + '<path d="M29 50c4-15 17-29 33-34" fill="none" stroke="#F27D7A" stroke-width="4" stroke-linecap="round" opacity=".75"/>'
+    + '<rect x="8" y="50" width="84" height="16" rx="8" fill="#FFFDF8" ' + o + '/>'
+    + '<circle cx="91" cy="33" r="8" fill="#FFFDF8" ' + o + '/></svg>';
 }
 
 // ---------- マトリちゃん ----------
@@ -626,9 +744,12 @@ function matoriSlot(){
   return 0;
 }
 function matoriHTML(img, name, comment){
-  return '<img src="' + esc(img) + '" alt="' + esc(name) + '" onclick="App.pokeMatori()"'
+  const hat = santaHat(img);
+  return (hat ? '<span class="mav">' : '')
+    + '<img src="' + esc(img) + '" alt="' + esc(name) + '" onclick="App.pokeMatori()"'
     + ' onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';">'
     + '<span class="mfallback" style="display:none;" onclick="App.pokeMatori()">🌱</span>'
+    + (hat ? hat + '</span>' : '')
     + '<div class="mbubble">' + esc(comment) + '</div>';
 }
 // 在庫の状態（少ないときはセリフで知らせる）
